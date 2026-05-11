@@ -67,7 +67,7 @@
     font-family: 'Raleway', sans-serif;
     font-size: 13px;
     font-weight: 500;
-    color: var(--orange);
+    color: #fff;
     letter-spacing: 3px;
     text-transform: uppercase;
   }
@@ -106,10 +106,10 @@
 
   .hero-edition {
     font-family: 'Jost', sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
-    color: var(--orange);
-    letter-spacing: 5px;
+    color: #fff;
+    letter-spacing: 2px;
     text-transform: uppercase;
     margin-bottom: 14px;
     position: relative;
@@ -118,8 +118,8 @@
   .hero-title {
     font-family: 'Oswald', sans-serif;
     font-weight: 700;
-    color: #fff;
-    font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+    color: var(--orange);
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
     line-height: 1.05;
     letter-spacing: 1px;
     margin-bottom: 56px;
@@ -265,7 +265,7 @@
     border-right: 1px solid rgba(26,26,26,0.06);
     border-bottom: 1px solid rgba(26,26,26,0.06);
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
+    font-size: 1.0625rem;
     color: var(--black);
   }
 
@@ -296,7 +296,7 @@
 
   .row-label {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
+    font-size: 1.0625rem;
     color: var(--dark-navy);
     font-weight: 600;
     display: block;
@@ -304,7 +304,7 @@
 
   .row-sub {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     color: rgba(2, 29, 61, 0.6);
     font-style: italic;
     margin-top: 3px;
@@ -314,7 +314,7 @@
 
   .stat-num {
     font-family: 'Oswald', sans-serif;
-    font-size: 1.2rem;
+    font-size: 1.28rem;
     font-weight: 700;
     display: block;
     line-height: 1.1;
@@ -323,7 +323,7 @@
 
   .stat-sub {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 0.78rem;
+    font-size: 0.84rem;
     font-style: italic;
     display: block;
     margin-top: 4px;
@@ -331,8 +331,8 @@
 
   .ideal-text {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 0.95rem;
-    line-height: 1.4;
+    font-size: 1rem;
+    line-height: 1.45;
     font-style: italic;
   }
 
@@ -382,9 +382,134 @@
   }
 
   @media (max-width: 768px) {
-    .table-wrap { padding: 28px 12px 24px; }
+    .table-wrap { padding: 24px 12px 16px; overflow-x: visible; }
     .insight-wrap { padding: 0 16px 24px; }
     .insight-box { padding: 24px 20px; flex-direction: column; gap: 12px; }
+
+    /* Hide desktop table layout */
+    table, thead, tbody, th, td, tr { display: block; }
+    thead { display: none; }
+    table {
+      min-width: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    /* Section header rows become labeled dividers */
+    tbody tr.section-header {
+      background: transparent;
+      margin: 28px 0 14px;
+      padding: 0;
+    }
+    tbody tr.section-header td {
+      background: var(--blue);
+      color: #fff;
+      padding: 12px 18px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 1px;
+    }
+
+    /* Each data row becomes a stacked card */
+    tbody tr:not(.section-header) {
+      background: #fff;
+      border: 1px solid var(--gray-border);
+      box-shadow: 0 4px 14px rgba(2, 29, 61, 0.08), 0 1px 3px rgba(2, 29, 61, 0.05);
+      margin-bottom: 16px;
+      padding: 18px 20px 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Row label sits at the top of the card */
+    tbody tr:not(.section-header) td:first-child {
+      text-align: left;
+      padding: 0 0 12px 0;
+      border: none;
+      border-bottom: 1px solid var(--gray-border);
+      margin-bottom: 12px;
+      font-style: normal;
+    }
+
+    /* Data cells: 2-column layout — category label LEFT, value RIGHT (both left-aligned within their column) */
+    tbody tr:not(.section-header) td:not(:first-child) {
+      text-align: left;
+      padding: 10px 0;
+      border: none;
+      border-bottom: 1px solid rgba(26,26,26,0.05);
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 16px;
+      font-style: normal;
+    }
+
+    tbody tr:not(.section-header) td:last-child {
+      border-bottom: none;
+    }
+
+    /* Override italic on ideal-text cells in mobile */
+    tbody tr:not(.section-header) td.ideal-text {
+      font-style: normal;
+    }
+
+    /* Inject category label before each data cell using data-label */
+    tbody tr:not(.section-header) td:not(:first-child)::before {
+      content: attr(data-label);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      flex-shrink: 0;
+      width: 42%;
+      font-style: normal;
+    }
+
+    /* Color the category label per column */
+    tbody tr:not(.section-header) td.col-degree-cell::before { color: var(--orange); }
+    tbody tr:not(.section-header) td.col-boot-cell::before { color: var(--cyan); }
+    tbody tr:not(.section-header) td.col-cred-cell::before { color: var(--blue); }
+    tbody tr:not(.section-header) td.col-trade-cell::before { color: var(--gray-soft); }
+
+    /* Value column: text + supporting note flow naturally side by side or wrap */
+    tbody tr:not(.section-header) td:not(:first-child) > * {
+      display: inline;
+    }
+
+    /* When stat-num is present, it sits inline with stat-sub */
+    tbody td .stat-num {
+      font-size: 1.05rem;
+      display: inline;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+
+    tbody td .stat-sub {
+      font-size: 0.82rem;
+      display: inline;
+      margin-top: 0;
+      font-style: italic;
+      color: var(--gray-soft);
+    }
+
+    /* Wrap stat-sub in parentheses on mobile */
+    tbody td .stat-sub::before { content: "("; }
+    tbody td .stat-sub::after { content: ")"; }
+
+    /* Adjust column widths to give value column more room */
+    tbody tr:not(.section-header) td:not(:first-child)::before {
+      width: 38%;
+    }
+
+    /* Ensure the value column content stays on one line */
+    tbody tr:not(.section-header) td:not(:first-child) {
+      flex-wrap: nowrap;
+    }
   }
 
 
@@ -434,122 +559,122 @@
 
     <tr>
       <td><span class="row-label">Average Cost</span><span class="row-sub">total training investment</span></td>
-      <td class="col-degree-cell"><span class="stat-num">$100K+</span><span class="stat-sub">up to $250K (private)</span></td>
-      <td class="col-boot-cell"><span class="stat-num">$13,584</span><span class="stat-sub">avg. US bootcamp 2025</span></td>
-      <td class="col-cred-cell"><span class="stat-num">Under $500</span><span class="stat-sub">many free or subsidized</span></td>
-      <td class="col-trade-cell"><span class="stat-num">$0–$5K</span><span class="stat-sub">earn while you train</span></td>
+      <td class="col-degree-cell" data-label="4-Year Degree"><span class="stat-num">$100K+</span><span class="stat-sub">up to $250K (private)</span></td>
+      <td class="col-boot-cell" data-label="Bootcamp"><span class="stat-num">$13,584</span><span class="stat-sub">avg. US bootcamp 2025</span></td>
+      <td class="col-cred-cell" data-label="Micro-Credential"><span class="stat-num">Under $500</span><span class="stat-sub">many free or subsidized</span></td>
+      <td class="col-trade-cell" data-label="Apprenticeship"><span class="stat-num">$0–$5K</span><span class="stat-sub">earn while you train</span></td>
     </tr>
 
     <tr>
       <td><span class="row-label">Time to Complete</span><span class="row-sub">start to qualified</span></td>
-      <td class="col-degree-cell">3–4 years</td>
-      <td class="col-boot-cell">3–6 months</td>
-      <td class="col-cred-cell">2–12 weeks</td>
-      <td class="col-trade-cell">2–4 years</td>
+      <td class="col-degree-cell" data-label="4-Year Degree">3–4 years</td>
+      <td class="col-boot-cell" data-label="Bootcamp">3–6 months</td>
+      <td class="col-cred-cell" data-label="Micro-Credential">2–12 weeks</td>
+      <td class="col-trade-cell" data-label="Apprenticeship">2–4 years</td>
     </tr>
 
     <tr>
       <td><span class="row-label">Earn While Training</span></td>
-      <td class="col-degree-cell"><span class="cross">✗</span></td>
-      <td class="col-boot-cell"><span class="cross">✗</span></td>
-      <td class="col-cred-cell"><span class="partial">sometimes</span></td>
-      <td class="col-trade-cell"><span class="check">always</span></td>
+      <td class="col-degree-cell" data-label="4-Year Degree"><span class="cross">✗</span></td>
+      <td class="col-boot-cell" data-label="Bootcamp"><span class="cross">✗</span></td>
+      <td class="col-cred-cell" data-label="Micro-Credential"><span class="partial">sometimes</span></td>
+      <td class="col-trade-cell" data-label="Apprenticeship"><span class="check">always</span></td>
     </tr>
 
     <tr class="section-header"><td colspan="5">Employment Outcomes</td></tr>
 
     <tr>
       <td><span class="row-label">Employment Rate</span><span class="row-sub">within 6 months</span></td>
-      <td class="col-degree-cell">Varies by field</td>
-      <td class="col-boot-cell">79% in relevant roles</td>
-      <td class="col-cred-cell">Employer dependent</td>
-      <td class="col-trade-cell">High — shortage driven</td>
+      <td class="col-degree-cell" data-label="4-Year Degree">Varies by field</td>
+      <td class="col-boot-cell" data-label="Bootcamp">79% in relevant roles</td>
+      <td class="col-cred-cell" data-label="Micro-Credential">Employer dependent</td>
+      <td class="col-trade-cell" data-label="Apprenticeship">High — shortage driven</td>
     </tr>
 
     <tr>
       <td><span class="row-label">Average Starting Salary</span><span class="row-sub">post-graduation (USD)</span></td>
-      <td class="col-degree-cell"><span class="stat-num">$65K–$80K</span><span class="stat-sub">NACE 2025; CS &amp; engineering on high end</span></td>
-      <td class="col-boot-cell"><span class="stat-num">$70,698</span><span class="stat-sub">median first job after bootcamp</span></td>
-      <td class="col-cred-cell"><span class="stat-num">+$8K–$25K</span><span class="stat-sub">lift on existing role</span></td>
-      <td class="col-trade-cell"><span class="stat-num">$55K–$95K</span><span class="stat-sub">Red Seal certified range</span></td>
+      <td class="col-degree-cell" data-label="4-Year Degree"><span class="stat-num">$65–$80K</span><span class="stat-sub">NACE 2025; CS &amp; engineering on high end</span></td>
+      <td class="col-boot-cell" data-label="Bootcamp"><span class="stat-num">$70,698</span><span class="stat-sub">median first job after bootcamp</span></td>
+      <td class="col-cred-cell" data-label="Micro-Credential"><span class="stat-num">+$8–$25K</span><span class="stat-sub">lift on existing role</span></td>
+      <td class="col-trade-cell" data-label="Apprenticeship"><span class="stat-num">$55–$95K</span><span class="stat-sub">Red Seal certified range</span></td>
     </tr>
 
     <tr>
       <td><span class="row-label">Salary Premium</span><span class="row-sub">vs. no credential</span></td>
-      <td class="col-degree-cell">+66% over HS grad</td>
-      <td class="col-boot-cell">+51% avg.</td>
-      <td class="col-cred-cell">+15–35%</td>
-      <td class="col-trade-cell">+40–60%</td>
+      <td class="col-degree-cell" data-label="4-Year Degree">+66% over HS grad</td>
+      <td class="col-boot-cell" data-label="Bootcamp">+51% avg.</td>
+      <td class="col-cred-cell" data-label="Micro-Credential">+15–35%</td>
+      <td class="col-trade-cell" data-label="Apprenticeship">+40–60%</td>
     </tr>
 
     <tr class="section-header"><td colspan="5">Employer Recognition</td></tr>
 
     <tr>
       <td><span class="row-label">Global Recognition</span></td>
-      <td class="col-degree-cell">Excellent</td>
-      <td class="col-boot-cell">Growing fast</td>
-      <td class="col-cred-cell">Platform dependent</td>
-      <td class="col-trade-cell">Excellent (trades)</td>
+      <td class="col-degree-cell" data-label="4-Year Degree">Excellent</td>
+      <td class="col-boot-cell" data-label="Bootcamp">Growing fast</td>
+      <td class="col-cred-cell" data-label="Micro-Credential">Platform dependent</td>
+      <td class="col-trade-cell" data-label="Apprenticeship">Excellent (trades)</td>
     </tr>
 
     <tr>
       <td><span class="row-label">Required for Regulated Professions</span><span class="row-sub">medicine, law, engineering</span></td>
-      <td class="col-degree-cell"><span class="check">✓ yes</span></td>
-      <td class="col-boot-cell"><span class="cross">✗ no</span></td>
-      <td class="col-cred-cell"><span class="cross">✗ no</span></td>
-      <td class="col-trade-cell"><span class="partial">trades licensing only</span></td>
+      <td class="col-degree-cell" data-label="4-Year Degree"><span class="check">✓ yes</span></td>
+      <td class="col-boot-cell" data-label="Bootcamp"><span class="cross">✗ no</span></td>
+      <td class="col-cred-cell" data-label="Micro-Credential"><span class="cross">✗ no</span></td>
+      <td class="col-trade-cell" data-label="Apprenticeship"><span class="partial">trades licensing only</span></td>
     </tr>
 
     <tr>
       <td><span class="row-label">Accepted by Top Tech Firms</span><span class="row-sub">Google, IBM, Amazon, Apple</span></td>
-      <td class="col-degree-cell"><span class="check">✓ yes</span></td>
-      <td class="col-boot-cell"><span class="check">✓ yes — growing</span></td>
-      <td class="col-cred-cell"><span class="partial">increasingly yes</span></td>
-      <td class="col-trade-cell"><span class="partial">for trade roles</span></td>
+      <td class="col-degree-cell" data-label="4-Year Degree"><span class="check">✓ yes</span></td>
+      <td class="col-boot-cell" data-label="Bootcamp"><span class="check">✓ yes — growing</span></td>
+      <td class="col-cred-cell" data-label="Micro-Credential"><span class="partial">increasingly yes</span></td>
+      <td class="col-trade-cell" data-label="Apprenticeship"><span class="partial">for trade roles</span></td>
     </tr>
 
     <tr class="section-header"><td colspan="5">Risk &amp; Flexibility</td></tr>
 
     <tr>
       <td><span class="row-label">Debt Risk</span></td>
-      <td class="col-degree-cell">High</td>
-      <td class="col-boot-cell">Low to moderate</td>
-      <td class="col-cred-cell">Minimal</td>
-      <td class="col-trade-cell">None to minimal</td>
+      <td class="col-degree-cell" data-label="4-Year Degree">High</td>
+      <td class="col-boot-cell" data-label="Bootcamp">Low to moderate</td>
+      <td class="col-cred-cell" data-label="Micro-Credential">Minimal</td>
+      <td class="col-trade-cell" data-label="Apprenticeship">None to minimal</td>
     </tr>
 
     <tr>
       <td><span class="row-label">Obsolescence Risk</span><span class="row-sub">skills going outdated</span></td>
-      <td class="col-degree-cell">Moderate to high</td>
-      <td class="col-boot-cell">Moderate</td>
-      <td class="col-cred-cell">Low — stackable</td>
-      <td class="col-trade-cell">Low — physical skills</td>
+      <td class="col-degree-cell" data-label="4-Year Degree">Moderate to high</td>
+      <td class="col-boot-cell" data-label="Bootcamp">Moderate</td>
+      <td class="col-cred-cell" data-label="Micro-Credential">Low — stackable</td>
+      <td class="col-trade-cell" data-label="Apprenticeship">Low — physical skills</td>
     </tr>
 
     <tr>
       <td><span class="row-label">Flexibility to Switch Fields</span></td>
-      <td class="col-degree-cell">Low mid-program</td>
-      <td class="col-boot-cell">High</td>
-      <td class="col-cred-cell">Very high</td>
-      <td class="col-trade-cell">Moderate</td>
+      <td class="col-degree-cell" data-label="4-Year Degree">Low mid-program</td>
+      <td class="col-boot-cell" data-label="Bootcamp">High</td>
+      <td class="col-cred-cell" data-label="Micro-Credential">Very high</td>
+      <td class="col-trade-cell" data-label="Apprenticeship">Moderate</td>
     </tr>
 
     <tr class="section-header"><td colspan="5">Best Fit</td></tr>
 
     <tr>
       <td><span class="row-label">Ideal For</span></td>
-      <td class="col-degree-cell ideal-text">Medicine, law, science, research, academia</td>
-      <td class="col-boot-cell ideal-text">Tech, coding, UX, data, cybersecurity fast-track</td>
-      <td class="col-cred-cell ideal-text">Career upgraders, AI skills, business and marketing pivots</td>
-      <td class="col-trade-cell ideal-text">Construction, electrical, plumbing, welding, infrastructure</td>
+      <td class="col-degree-cell ideal-text" data-label="4-Year Degree">Medicine, law, science, research, academia</td>
+      <td class="col-boot-cell ideal-text" data-label="Bootcamp">Tech, coding, UX, data, cybersecurity fast-track</td>
+      <td class="col-cred-cell ideal-text" data-label="Micro-Credential">Career upgraders, AI skills, business and marketing pivots</td>
+      <td class="col-trade-cell ideal-text" data-label="Apprenticeship">Construction, electrical, plumbing, welding, infrastructure</td>
     </tr>
 
     <tr>
       <td><span class="row-label">Best Countries</span><span class="row-sub">for this path</span></td>
-      <td class="col-degree-cell ideal-text">EU, UK, Singapore, Japan, South Korea</td>
-      <td class="col-boot-cell ideal-text">USA, Canada, India, Australia</td>
-      <td class="col-cred-cell ideal-text">Global — fully online</td>
-      <td class="col-trade-cell ideal-text">Germany, Switzerland, Canada, Australia</td>
+      <td class="col-degree-cell ideal-text" data-label="4-Year Degree">EU, UK, Singapore, Japan, South Korea</td>
+      <td class="col-boot-cell ideal-text" data-label="Bootcamp">USA, Canada, India, Australia</td>
+      <td class="col-cred-cell ideal-text" data-label="Micro-Credential">Global — fully online</td>
+      <td class="col-trade-cell ideal-text" data-label="Apprenticeship">Germany, Switzerland, Canada, Australia</td>
     </tr>
 
   </tbody>
