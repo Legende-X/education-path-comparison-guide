@@ -131,7 +131,7 @@
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     color: rgba(255,255,255,0.6);
-    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-size: clamp(1.125rem, 2.1vw, 1.4375rem);
     font-weight: 400;
     max-width: 780px;
     margin: 0 auto;
@@ -211,16 +211,16 @@
 
   /* COLUMN HEADER ROW — colored blocks per category */
   thead tr.col-headers th {
-    padding: 26px 18px;
+    padding: 28px 20px;
     text-align: center;
     font-family: 'Oswald', sans-serif;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 1rem;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #fff;
     border-right: 1px solid rgba(255,255,255,0.08);
-    line-height: 1.15;
+    line-height: 1.2;
   }
 
   thead tr.col-headers th:last-child { border-right: none; }
@@ -245,7 +245,7 @@
     background: rgba(26,26,26,0.08);
     padding: 14px 22px;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
+    font-size: 1.125rem;
     font-weight: 600;
     color: var(--black);
     border-top: 1px solid var(--gray-border);
@@ -259,13 +259,13 @@
   tbody tr:hover:not(.section-header) { background: rgba(0,152,181,0.03); }
 
   tbody td {
-    padding: 18px;
+    padding: 20px 18px;
     text-align: center;
     vertical-align: middle;
     border-right: 1px solid rgba(26,26,26,0.06);
     border-bottom: 1px solid rgba(26,26,26,0.06);
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.0625rem;
+    font-size: 1.1875rem;
     color: var(--black);
   }
 
@@ -296,7 +296,7 @@
 
   .row-label {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.0625rem;
+    font-size: 1.1875rem;
     color: var(--dark-navy);
     font-weight: 600;
     display: block;
@@ -304,7 +304,7 @@
 
   .row-sub {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 0.875rem;
+    font-size: 1rem;
     color: rgba(2, 29, 61, 0.6);
     font-style: italic;
     margin-top: 3px;
@@ -323,7 +323,7 @@
 
   .stat-sub {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 0.84rem;
+    font-size: 0.965rem;
     font-style: italic;
     display: block;
     margin-top: 4px;
@@ -331,8 +331,8 @@
 
   .ideal-text {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-    line-height: 1.45;
+    font-size: 1.125rem;
+    line-height: 1.5;
     font-style: italic;
   }
 
@@ -368,9 +368,9 @@
 
   .insight-text {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.05rem;
+    font-size: 1.175rem;
     color: rgba(255,255,255,0.85);
-    line-height: 1.7;
+    line-height: 1.75;
     font-style: italic;
     font-weight: 400;
   }
@@ -420,7 +420,7 @@
       border: 1px solid var(--gray-border);
       box-shadow: 0 4px 14px rgba(2, 29, 61, 0.08), 0 1px 3px rgba(2, 29, 61, 0.05);
       margin-bottom: 16px;
-      padding: 18px 20px 8px;
+      padding: 20px 20px 10px;
       position: relative;
       overflow: hidden;
     }
@@ -485,12 +485,12 @@
     tbody td .stat-num {
       font-size: 1.05rem;
       display: inline;
-      margin-right: 6px;
+      margin-right: 3px;
       white-space: nowrap;
     }
 
     tbody td .stat-sub {
-      font-size: 0.82rem;
+      font-size: 0.895rem;
       display: inline;
       margin-top: 0;
       font-style: italic;
@@ -533,7 +533,7 @@
 <section class="hero">
   <div class="hero-edition">Comparison Guide 2026</div>
   <h1 class="hero-title">Education Path</h1>
-  <p class="hero-subtitle">Degree vs Bootcamp vs Credential vs Trade. Side by side. No spin.</p>
+  <p class="hero-subtitle">Degree vs Bootcamp vs Credential vs Trade.</p>
 </section>
 
 <!-- ============================================================ -->
@@ -559,7 +559,7 @@
 
     <tr>
       <td><span class="row-label">Average Cost</span><span class="row-sub">total training investment</span></td>
-      <td class="col-degree-cell" data-label="4-Year Degree"><span class="stat-num">$100K+</span><span class="stat-sub">up to $250K (private)</span></td>
+      <td class="col-degree-cell" data-label="4-Year Degree"><span class="stat-num">$100K+</span><span class="stat-sub">up to $250K in private</span></td>
       <td class="col-boot-cell" data-label="Bootcamp"><span class="stat-num">$13,584</span><span class="stat-sub">avg. US bootcamp 2025</span></td>
       <td class="col-cred-cell" data-label="Micro-Credential"><span class="stat-num">Under $500</span><span class="stat-sub">many free or subsidized</span></td>
       <td class="col-trade-cell" data-label="Apprenticeship"><span class="stat-num">$0–$5K</span><span class="stat-sub">earn while you train</span></td>
